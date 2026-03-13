@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Favorite Person ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Arial', sans-serif;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+overflow:hidden;
+color:white;
+text-align:center;
+}
+
+.slide{
+display:none;
+height:100vh;
+padding:80px 20px;
+}
+
+.active{
+display:block;
+}
+
+h1{
+font-size:45px;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+max-width:600px;
+margin:auto;
+line-height:1.6;
+}
+
+button,
+a.button-link{
+margin-top:40px;
+padding:12px 25px;
+border:none;
+border-radius:20px;
+background:#ff6b81;
+color:white;
+font-size:16px;
+cursor:pointer;
+text-decoration: none;
+display: inline-block;
+}
+
+button:hover,
+a.button-link:hover{
+background:#ff4757;
+}
+
+.heart{
+position:absolute;
+color:white;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh);
+opacity:1;
+}
+100%{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+.secret{
+display:none;
+margin-top:20px;
+font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b2c0c00c5.mp3?filename=romantic-piano-ambient-110624.mp3" type="audio/mp3">
+</audio>
+
+<div class="slide active">
+
+<h1>For My Favorite Person ❤️</h1>
+
+<p>
+Hi my love.  
+I made this little website just for you.  
+Because sometimes words are not enough  
+to explain how special you are to me.
+</p>
+
+<button onclick="nextSlide()">Next</button>
+
+</div>
+
+<div class="slide">
+
+<h1>Why You Mean So Much</h1>
+
+<p>
+You are the calm in my chaos.  
+The smile that fixes my bad days.  
+And the person who makes ordinary moments  
+feel like the best memories.
+</p>
+
+<button onclick="nextSlide()">Next</button>
+
+</div>
+
+<div class="slide">
+
+<h1>My Favorite Thing</h1>
+
+<p>
+My favorite laugh  
+<br>
+My favorite smile  
+<br>
+My favorite person to talk to  
+<br><br>
+Is always you.
+</p>
+
+<button onclick="nextSlide()">Next</button>
+
+</div>
+
+<div class="slide">
+
+<h1>In Case You Forget</h1>
+
+<p>
+No matter how busy life gets.  
+No matter where life takes us.  
+You will always have someone  
+who loves you deeply.
+</p>
+
+<button onclick="nextSlide()">Next</button>
+
+</div>
+
+<div class="slide">
+
+<h1>Our Playlist 🎶</h1>
+
+<iframe style="border-radius:12px"
+src="https://open.spotify.com/embed/playlist/7MFUBydcaYpx8cliHK95bV"
+width="80%"
+height="380"
+frameBorder="0"
+allowfullscreen=""
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+loading="lazy">
+</iframe>
+
+<button onclick="nextSlide()">Next</button>
+
+</div>
+
+<div class="slide">
+
+<h1>Click This ❤️</h1>
+
+<a href="#" onclick="showMessage(); return false;" class="button-link">Click Me</a>
+
+<p id="secret" class="secret">
+Just a little secret…  
+If I had to choose again,  
+I would still choose you.  
+Every single time.
+</p>
+
+<button onclick="nextSlide()">Next</button>
+
+</div>
+
+<div class="slide">
+
+<h1>For You, Always</h1>
+
+<p>
+Thank you for being part of my life.  
+For every laugh, every memory,  
+and every little moment together.  
+
+I hope this small website  
+makes you smile.
+</p>
+
+</div>
+
+<script>
+
+let slides=document.querySelectorAll(".slide")
+let index=0
+
+function nextSlide(){
+
+slides[index].classList.remove("active")
+index++
+
+if(index>=slides.length){
+index=slides.length-1
+}
+
+slides[index].classList.add("active")
+
+}
+
+function showMessage(){
+document.getElementById("secret").style.display="block"
+}
+
+function createHeart(){
+
+const heart=document.createElement("div")
+heart.classList.add("heart")
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.animationDuration=(Math.random()*3+2)+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},5000)
+
+}
+
+setInterval(createHeart,300)
+
+</script>
+
+</body>
+</html>
